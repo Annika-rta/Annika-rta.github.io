@@ -1,39 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Portfolio - Home</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <title>Portfolio - 3D Modeling</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const setTheme = () => {
+      const saved = localStorage.getItem('theme');
+      const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-bs-theme', saved || preferred);
+    };
+    setTheme();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTheme);
+
+    const toggleTheme = () => {
+      const current = document.documentElement.getAttribute('data-bs-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-bs-theme', next);
+      localStorage.setItem('theme', next);
+    };
+  </script>
+  <style>
+    /* Clean bright white background in Light Mode */
+    [data-bs-theme="light"],
+    [data-bs-theme="light"] body {
+      --bs-body-bg: #ffffff;
+      --bs-tertiary-bg: #f8f9fa;
+      background-color: #ffffff !important;
+    }
+
+    /* True pitch-black (#000000) across the page, card, and navbar in Dark Mode */
+    html[data-bs-theme="dark"],
+    [data-bs-theme="dark"],
+    [data-bs-theme="dark"] body {
+      --bs-body-bg: #000000;
+      --bs-body-bg-rgb: 0, 0, 0;
+      --bs-tertiary-bg: #000000;
+      --bs-tertiary-bg-rgb: 0, 0, 0;
+      background: #000000 !important;
+    }
+
+    [data-bs-theme="dark"] .bg-body-tertiary,
+    [data-bs-theme="dark"] .navbar {
+      background-color: #000000 !important;
+      border-color: #1a1a1a !important;
+    }
+  </style>
 </head>
 <body>
     <!-- Universal Responsive Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
-            <a class="navbar-brand" href="index.html">A.W.W Portfolio</a>
+            <a class="navbar-brand text-nowrap" href="index.html">A.W.W Portfolio</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="glitch.html">Glitch</a></li>
-                    <li class="nav-item"><a class="nav-link" href="mashup.html">Meme Mashup</a></li>
-                    <li class="nav-item"><a class="nav-link" href="minecraft.html">Minecraft</a></li>
-                    <li class="nav-item"><a class="nav-link" href="three-d.html">3D</a></li>
-                    <li class="nav-item"><a class="nav-link" href="netart.html">net art</a></li>
-               <li class="nav-item"><a class="nav-link active" href="selfieportraitcode.html">portrait code art</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="diyps2026.html"> Diy photoshop art</a></li>
-      <li class="nav-item"><a class="nav-link active" href="game.html"> Game</a></li>
-  </ul>
+                <ul class="navbar-nav ms-auto flex-wrap justify-content-end">
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="glitch.html">Glitch</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="mashup.html">Meme Mashup</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="minecraft.html">Minecraft</a></li>
+                    <li class="nav-item"><a class="nav-link active text-nowrap" href="three-d.html">3D</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="netart.html">net art</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="selfieportraitcode.html">portrait code art</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="diyps2026.html">Diy photoshop art</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="game.html">Game</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="redact.html">Redact Me</a></li>
+                    <li class="nav-item ms-2"><button type="button" class="btn btn-sm btn-outline-light text-nowrap mt-1" onclick="toggleTheme()">Light / Dark</button></li>
+                </ul>
             </div>
         </div>
     </nav>
 
     <!-- Responsive Desktop / Stacking Mobile Grid System -->
-    <div class="container my-5 p-4 bg-white rounded shadow-sm">
+    <div class="container my-5 p-4 bg-body-tertiary rounded">
         <div class="row align-items-center">
             
             <!-- Left Side Column: Artist Statement Box -->
@@ -54,7 +98,5 @@
         </div>
     </div>
 
-    <!-- Required Bootstrap 5 JavaScript Bundle via CDN -->
-    <script src="https://jsdelivr.net"></script>
 </body>
 </html>

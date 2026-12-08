@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>A.W.W Portfolio - Redect Me</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script><script>
+  const setTheme = () => {
+   const saved = localStorage.getItem('theme');
+const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.setAttribute('data-bs-theme', saved || preferred);
+  };
+  setTheme();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTheme);
+
+const toggleTheme = () => {
+const current = document.documentElement.getAttribute('data-bs-theme'); 
+ const next = current === 'dark' ? 'light' : 'dark'; 
+document.documentElement.setAttribute('data-bs-theme', next); 
+localStorage.setItem('theme', next); 
+};
+</script>
+  <style>
+/* clean bright white background in lightmode */
+    [data-bs-theme="light"],
+    [data-bs-theme="light"] body {
+      --bs-body-bg: #ffffff;
+      --bs-tertiary-bg: #f8f9fa;
+      background-color: #ffffff !important;
+    }
+
+/* Force true pitch-black (#000000) across the page, card, and navbar */
+    [data-bs-theme="dark"],
+    [data-bs-theme="dark"] body {
+      --bs-body-bg: #000000;
+      --bs-body-bg-rgb: 0, 0, 0;
+      --bs-tertiary-bg: #000000;
+      --bs-tertiary-bg-rgb: 0, 0, 0;
+      background-color: #000000 !important;
+    }
+
+    [data-bs-theme="dark"] .bg-body-tertiary,
+    [data-bs-theme="dark"] .navbar {
+      background-color: #000000 !important;
+      border-color: #1a1a1a !important;
+    }
+/* Keep carousel arrows and bottom dashes crisp white on the #000 screen */ [data-bs-theme="dark"] .carousel-control-prev-icon, 
+ [data-bs-theme="dark"] .carousel-control-next-icon { 
+filter: none !important; 
+} 
+[data-bs-theme="dark"] .carousel-indicators [data-bs-target] { 
+background-color: #ffffff !important; 
+ }
+
+    /* Pure black screen container so any dropouts look like a black monitor glitch */
+    #glitchCarousel {
+      max-width: 960px;
+	width: 100%;
+      margin: 0 auto;
+      background-color: #000;
+	padding: 20px 0;
+    }
+
+    .carousel-inner {
+      background-color: #000 !important;
+    }
+
+    /* Shows the full vertical photo without zooming or cropping */
+    .carousel-item img {
+      width: 100%;
+      height: auto;
+      max-height: 540px;
+      object-fit: contain;
+    }
+
+    /*  Authentic monitor/GPU glitch layers spanning across the wide 960px black screen */
+    .glitch-active .carousel-inner {
+      animation: screen-glitch 0.85s steps(1, end) both;
+	}
+    @keyframes screen-glitch {
+      0% {
+        transform: translate(0, 0);
+        filter: drop-shadow(-14px 0 #ff0044) drop-shadow(14px 0 #00f0ff);
+        clip-path: inset(0 0 0 0);
+      }
+      14% {
+        transform: translate(-35px, 0) skew(-4deg);
+        filter: drop-shadow(22px 0 #ff0044) drop-shadow(-22px 0 #00f0ff) contrast(130%);
+        /* Thin black horizontal dropout bar */
+        clip-path: polygon(0 0, 100% 0, 100% 34%, 0 34%, 0 38%, 100% 38%, 100% 100%, 0 100%);
+      }
+      28% {
+        transform: translate(30px, 2px);
+        filter: drop-shadow(-12px 0 #ff0044) drop-shadow(12px 0 #00f0ff);
+        clip-path: inset(0 0 0 0);
+      }
+      45% {
+        transform: translate(-25px, -1px) skew(3deg);
+        filter: drop-shadow(18px 0 #ff0044) drop-shadow(-18px 0 #00f0ff) brightness(0.85);
+        /* Two thin black scanline tears */
+        clip-path: polygon(0 0, 100% 0, 100% 18%, 0 18%, 0 21%, 100% 21%, 100% 72%, 0 72%, 0 76%, 100% 76%, 100% 100%, 0 100%);
+      }
+      62% {
+        transform: translate(18px, 0);
+        filter: drop-shadow(-10px 0 #ff0044) drop-shadow(10px 0 #00f0ff);
+        clip-path: inset(0 0 0 0);
+      }
+      80% {
+        transform: translate(-10px, 0);
+        filter: drop-shadow(6px 0 #ff0044) drop-shadow(-6px 0 #00f0ff);
+        clip-path: polygon(0 0, 100% 0, 100% 55%, 0 55%, 0 57%, 100% 57%, 100% 100%, 0 100%);
+      }
+      100% {
+        transform: translate(0, 0) skew(0deg);
+        filter: none;
+        clip-path: inset(0 0 0 0);
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- Navbar with flex-wrap so all links show on screen -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-nowrap" href="index.html">A.W.W Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto flex-wrap justify-content-end">
+
+
+ <li class="nav-item"><a class="nav-link text-nowrap" href="index.html">Home</a></li> <li class="nav-item"><a class="nav-link text-nowrap" href="about.html">About</a></li> <li class="nav-item"><a class="nav-link text-nowrap" href="glitch.html">Glitch</a></li>  <li class="nav-item"><a class="nav-link text-nowrap" href="mashup.html">Meme Mashup</a></li> <li class="nav-item"><a class="nav-link text-nowrap" href="minecraft.html">Minecraft</a></li>  <li class="nav-item"><a class="nav-link text-nowrap" href="three-d.html">3D</a></li> <li class="nav-item"><a class="nav-link text-nowrap" href="netart.html">net art</a></li> <li class="nav-item"><a class="nav-link text-nowrap" href="selfieportraitcode.html">portrait code art</a></li>  <li class="nav-item"><a class="nav-link text-nowrap" href="diyps2026.html"> Diy photoshop art</a></li>  <li class="nav-item"><a class="nav-link text-nowrap" href="game.html"> Game</a></li> 
+<li class="nav-item ms-2"><button type="button" class="btn btn-sm btn-outline-light text-nowrap mt-1" onclick="toggleTheme()">Light / Dark</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main container -->
+	<div class=" container my-5 p-4 bg-body-tertiary rounded">
+        <h1 class="display-5 fw-bold mb-3">Redact Me</h1>
+        <p class="text-muted mb-4">Use the white bars below to step through the progressing redaction of Identity because of the government .</p>
+
+        <div id="glitchCarousel" class="carousel slide carousel-fade rounded-3 overflow-hidden" data-bs-ride="false">
+            
+            <!-- Bottom Progress Indicators -->
+            <div class="carousel-indicators">
+              
+ <button type="button" data-bs-target="#glitchCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button> <button type="button" data-bs-target="#glitchCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button> <button type="button" data-bs-target="#glitchCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+<button type="button" data-bs-target="#glitchCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button> 
+ <button type="button" data-bs-target="#glitchCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button> 
+            </div>
+
+		<!-- slides -->
+            <div class="carousel-inner bg-dark">
+                <div class="carousel-item active">
+                    <img src="fire.jpg" class="d-block w-100" alt="Progression Stage 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="fire2.jpg" class="d-block w-100" alt="Progression Stage 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="fire3.jpg" class="d-block w-100" alt="Progression Stage 3">
+                </div>
+	            <div class="carousel-item">
+                    <img src="fire4.jpg" class="d-block w-100" alt="Progression Stage 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="fire5.jpg" class="d-block w-100" alt="Progression Stage 5">
+                </div>
+            </div>
+
+            <!-- Left & Right Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#glitchCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#glitchCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+
+
+        </div>
+    </div>
+
+    <!-- Triggers the glitch effect whenever you click Next/Prev -->
+    <script>
+      const glitchCarousel = document.getElementById('glitchCarousel');
+
+      glitchCarousel.addEventListener('slide.bs.carousel', () => {
+        glitchCarousel.classList.add('glitch-active');
+      });
+
+      glitchCarousel.addEventListener('slid.bs.carousel', () => {
+        glitchCarousel.classList.remove('glitch-active');
+      });
+    </script>
+</body>
+</html>

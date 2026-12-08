@@ -1,102 +1,145 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Portfolio - Home</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <title>Portfolio - DIY Photoshop Art</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const setTheme = () => {
+      const saved = localStorage.getItem('theme');
+      const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-bs-theme', saved || preferred);
+    };
+    setTheme();
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', setTheme);
+
+    const toggleTheme = () => {
+      const current = document.documentElement.getAttribute('data-bs-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-bs-theme', next);
+      localStorage.setItem('theme', next);
+    };
+  </script>
+  <style>
+    /* Clean bright white background in Light Mode */
+    [data-bs-theme="light"],
+    [data-bs-theme="light"] body {
+      --bs-body-bg: #ffffff;
+      --bs-tertiary-bg: #f8f9fa;
+      background-color: #ffffff !important;
+    }
+
+    /* True pitch-black (#000000) across the page, card, and navbar in Dark Mode */
+    html[data-bs-theme="dark"],
+    [data-bs-theme="dark"],
+    [data-bs-theme="dark"] body {
+      --bs-body-bg: #000000;
+      --bs-body-bg-rgb: 0, 0, 0;
+      --bs-tertiary-bg: #000000;
+      --bs-tertiary-bg-rgb: 0, 0, 0;
+      background: #000000 !important;
+    }
+
+    [data-bs-theme="dark"] .bg-body-tertiary,
+    [data-bs-theme="dark"] .navbar {
+      background-color: #000000 !important;
+      border-color: #1a1a1a !important;
+    }
+
+    /* Keep your p5.js code block readable in both Light Mode and Dark Mode */
+    .code-display {
+      background-color: transparent;
+      color: var(--bs-body-color);
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--bs-border-color);
+      font-family: monospace;
+      text-align: left;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+    }
+  </style>
 </head>
 <body>
     <!-- Universal Responsive Navbar -->
-    <nav class="navbar navbar-expand-xl navbar-dark bg-dark shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
         <div class="container">
-            <a class="navbar-brand" href="index.html">A.W.W Portfolio</a>
+            <a class="navbar-brand text-nowrap" href="index.html">A.W.W Portfolio</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="glitch.html">Glitch</a></li>
-                    <li class="nav-item"><a class="nav-link" href="mashup.html">Meme Mashup</a></li>
-                    <li class="nav-item"><a class="nav-link" href="minecraft.html">Minecraft</a></li>
-                    <li class="nav-item"><a class="nav-link" href="three-d.html">3D</a></li>
-                    <li class="nav-item"><a class="nav-link" href="netart.html">net art</a></li>
-               <li class="nav-item"><a class="nav-link active" href="selfieportraitcode.html">portrait code art</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="diyps2026.html"> Diy photoshop art</a></li>
-      <li class="nav-item"><a class="nav-link active" href="game.html"> Game</a></li>
+                <ul class="navbar-nav ms-auto flex-wrap justify-content-end">
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="glitch.html">Glitch</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="mashup.html">Meme Mashup</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="minecraft.html">Minecraft</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="three-d.html">3D</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="netart.html">net art</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="selfieportraitcode.html">portrait code art</a></li>
+                    <li class="nav-item"><a class="nav-link active text-nowrap" href="diyps2026.html">Diy photoshop art</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="game.html">Game</a></li>
+                    <li class="nav-item"><a class="nav-link text-nowrap" href="redact.html">Redact Me</a></li>
+                    <li class="nav-item ms-2"><button type="button" class="btn btn-sm btn-outline-light text-nowrap mt-1" onclick="toggleTheme()">Light / Dark</button></li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <!-- Responsive Desktop / Stacking Mobile Grid System -->
-    <div class="container my-5 p-4 bg-white rounded shadow-sm">
-        <div class="row align-items-center">
+    <div class="container my-5 p-4 bg-body-tertiary rounded">
+        <div class="row align-items-center mb-5">
             
-            <!-- Left Side Column: Artist Statement & Gateway Launcher -->
+            <!-- Left Side Column: Artist Statement -->
             <div class="col-lg-5 col-md-12 mb-4 mb-lg-0">
                 <h1 class="display-4 fw-bold">Diy Photoshop project</h1>
                 <hr class="my-4">
-       <h3>Artist Statement</h3>
+                <h3>Artist Statement</h3>
                 <p class="lead text-muted mb-4">Here is a diy photoshop made to created batik fabric pattern</p>     
-            </div> <!-- Left Side Column Closes Safely Here -->
+            </div>
                
-            <!-- Right Side Column: Holds the Interactive photoshop Canvas Window -->
+            <!-- Right Side Column: Holds the Interactive Photoshop Canvas Window -->
             <div class="col-lg-7 col-md-12 d-flex flex-column align-items-center justify-content-center">
                 <h4 class="fw-bold text-secondary mb-3">Interactive photoshop Canvas</h4>
-                <div style="width: 100%; max-width: 600px; height: 600px; border: 2px solid #ddd; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; background-color: #f8f9fa;">
+                <div style="width: 100%; max-width: 600px; height: 600px; border: 2px solid var(--bs-border-color); border-radius: 8px; overflow: hidden; background-color: #f8f9fa;">
                     <iframe src="https://annika-rta.github.io/diyps2026/" style="width: 100%; height: 100%; border: none;" scrolling="no"></iframe>
-
                 </div>
             </div>
 
         </div>
-    </div> 
-               
-            </div>
-<p> Here is the code I used to create this below and an example of the batik designs you could create using it. If copying utilize your own images in place of the stamps below. <p>
 
-                <img src="batikfabric.jpeg" alt="Artist Example" class="img-fluid w-100 rounded-3 shadow border p-1" style="max-height: 65vh; object-fit: cover;">
-            </div>
+        <hr class="my-4">
+        <p class="lead mb-4">Here is the code I used to create this below and an example of the batik designs you could create using it. If copying utilize your own images in place of the stamps below.</p>
 
-<pre style="background-color: transparent; color: #333; padding: 10px 0; font-family: monospace; text-align: left; line-height: 1.5; white-space: pre; overflow-x: auto;">
+        <div class="text-center mb-5">
+            <img src="batikfabric.jpeg" alt="Artist Example" class="img-fluid rounded-3 shadow border p-1" style="max-height: 65vh; object-fit: cover;">
+        </div>
 
+        <h4 class="mb-3">Brush Controls</h4>
+        <ul class="mb-4">
+            <li><strong>1</strong> - Blend with translucent pink</li>
+            <li><strong>2</strong> - Rainbow dye brush</li>
+            <li><strong>3</strong> - Deep background color indigo</li>
+            <li><strong>4</strong> - Smaller indigo brush</li>
+            <li><strong>5</strong> - Small gold brush</li>
+            <li><strong>6</strong> - Small crimson red brush</li>
+            <li><strong>7</strong> - Red &amp; gold flower stamp</li>
+            <li><strong>8</strong> - Gold diamond stamp</li>
+            <li><strong>9</strong> - Background pink micro dots</li>
+            <li><strong>0</strong> - White crackle effect for fabric finish</li>
+            <li><strong>G</strong> - Hello Kitty stamp</li>
+            <li><strong>L</strong> - Lumpia Bulbasaur stamp</li>
+            <li><strong>E</strong> - Erase</li>
+            <li><strong>X</strong> - Reset</li>
+            <li><strong>P</strong> - Save as a screenshot of your finished piece</li>
+        </ul>
 
-</p>There are 10 brushes total, which are activated by pressing the number keys along with other functions to explore.
-
-1 - Blend with translucent pink
-
-2 - rainbow dye brush
-
-3 - deep background color indigo 
-
-4 - smaller indigo brush
-
-5 - small gold brush
-
-6 - small crimson red brush 
-
-7 - red & gold flower stamp
-
-8 - Gold diamond stamp
-
-9 - background pink micro dots
-
-0 - white crackle effect for fabric finish
-
-G - Hello kitty stamp
-
-L - Lumpia Bulbasaur stamp
-
-E - Erase
-
-x - reset
-
-p - to save as a screenshot of your finished piece.</p>
-<br>
+        <h4 class="mb-3">Source Code</h4>
+        <pre class="code-display">
 var img;
 var img2; // lumpia pokemon
 var initials ='aww'; // initials
@@ -105,132 +148,126 @@ var screenbg = 250; // off white background
 var lastscreenshot=61; // last screenshot never taken
 
 function preload() {
-  img = loadImage('cat.jpeg');
-  img2 = loadImage('lumpia.jpeg');
+  img = loadImage('cat.jpeg');
+  img2 = loadImage('lumpia.jpeg');
 }
 
 function setup() {
-  createCanvas(600, 600);  // canvas size
-  background(screenbg);  // background screen color
+  createCanvas(600, 600);  // canvas size
+  background(screenbg);  // background screen color
 }
 
 function draw() {
-  if (keyIsPressed) {
-    choice = key; 
-    clear_print(); 
-  }
-  if (mouseIsPressed){
-    batikbrushes(choice); // if the mouse is pressed call batikbrushes
-  }
+  if (keyIsPressed) {
+    choice = key; 
+    clear_print(); 
+  }
+  if (mouseIsPressed){
+    batikbrushes(choice); // if the mouse is pressed call batikbrushes
+  }
 }
 
 function batikbrushes(toolChoice) { //brushes
 
-  if (toolChoice == '1' ) {  // Tool 1:(Base fabric)
-    stroke(240, 90, 140, 12); // Translucent pink
-    strokeWeight(60);
-    line(mouseX, mouseY, pmouseX, pmouseY);
-    ellipse(mouseX + random(-8, 8), mouseY + random(-8, 8), 30, 30);
-    
-  } else if (toolChoice == '2') { // Tool 2: Rainbow Dye 
-    colorMode(HSB, 360, 100, 100, 100);
-    let huevalue = (frameCount * 4) % 45; // rainbow of pinks, reds, and golds
-    if (huevalue < 15) huevalue += 335; 
-    stroke(huevalue, 80, 95, 15); // Translucent blending dye
-    strokeWeight(70);
-    line(mouseX, mouseY, pmouseX, pmouseY);
-    colorMode(RGB, 255, 255, 255, 255); // Safety reset for other tools
-    
-  } else if (toolChoice == '3') { // Tool 3: Massive Deep Contrast Indigo (Negative spaces)
-    stroke(30, 20, 40); // Deep background color
-    strokeWeight(45);
-    line(mouseX, mouseY, pmouseX, pmouseY);
-    
-  } else if (toolChoice == '4') { // Tool 4: Sharp Indigo Resist Outline (Main borders & leaves)
-    stroke(30, 20, 40);
-    strokeWeight(4);
-    line(mouseX, mouseY, pmouseX, pmouseY);
-    
-  } else if (toolChoice == '5') { // Tool 5: Radiant Gold Line (Flora detailing)
-    stroke(220, 160, 60); // Traditional batik gold
-    strokeWeight(2.5);
-    line(mouseX, mouseY, pmouseX, pmouseY);
-    
-  } else if (toolChoice == '6') { // Tool 6: Fine Crimson Red Shading Line
-    stroke(180, 15, 50); // Rich red dye line
-    strokeWeight(1.5);
-    line(mouseX, mouseY, pmouseX, pmouseY);
-    
-  } else if (toolChoice == '7') { // Tool 7: Red & Gold flower Stamp (Click to place flowers)
-    noStroke();
-    fill(180, 15, 50); // Crimson petals
-    for(let i = 0; i < 5; i++) {
-      push(); translate(mouseX, mouseY); rotate(TWO_PI / 5 * i);
-      ellipse(10, 0, 14, 9); pop();
-    }
-    fill(220, 160, 60); // Gold core
-    ellipse(mouseX, mouseY, 6, 6);
-    
-  } else if (toolChoice == '8') { // Tool 8: Golden Wax Border Stamps (Diamonds)
-    rectMode(CENTER);
-    fill(220, 160, 60);
-    stroke(250, 245, 235); // Fine white accent outline
-    strokeWeight(1);
-    push();
-    translate(mouseX, mouseY);
-    rotate(QUARTER_PI); // Rotates square into an ornamental diamond
-    rect(0, 0, 12, 12);
-    pop();
-    
-  } else if (toolChoice == '9') { // Tool 9: Tiny Wax-Droplet Cluster Background
-    fill(240, 90, 140); // Pink micro dots
-    noStroke();
-    for (let i = 0; i < 4; i++) {
-      ellipse(mouseX + random(-12, 12), mouseY + random(-12, 12), 3, 3);
-    }
-    
-  } else if (toolChoice == '0') { // Tool 0: Crackle Wax Resist Finish (Draw over art for old-world cracks)
-    stroke(250, 245, 235, 140); // Semi-transparent cloth fracture lines
-    strokeWeight(random(0.5, 2));
-    line(mouseX, mouseY, mouseX + random(-30, 30), mouseY + random(-30, 30));
-    
-  } else if (toolChoice == 'e' || toolChoice == 'E') { // Tool E: Background Color Eraser
-    stroke(screenbg); // Seamlessly matches your background screen canvas setting
-    strokeWeight(40); // Generous weight to clean mistakes easily
-    line(mouseX, mouseY, pmouseX, pmouseY);
+  if (toolChoice == '1' ) {  // Tool 1:(Base fabric)
+    stroke(240, 90, 140, 12); // Translucent pink
+    strokeWeight(60);
+    line(mouseX, mouseY, pmouseX, pmouseY);
+    ellipse(mouseX + random(-8, 8), mouseY + random(-8, 8), 30, 30);
+    
+  } else if (toolChoice == '2') { // Tool 2: Rainbow Dye 
+    colorMode(HSB, 360, 100, 100, 100);
+    let huevalue = (frameCount * 4) % 45; // rainbow of pinks, reds, and golds
+    if (huevalue &lt; 15) huevalue += 335; 
+    stroke(huevalue, 80, 95, 15); // Translucent blending dye
+    strokeWeight(70);
+    line(mouseX, mouseY, pmouseX, pmouseY);
+    colorMode(RGB, 255, 255, 255, 255); // Safety reset for other tools
+    
+  } else if (toolChoice == '3') { // Tool 3: Massive Deep Contrast Indigo (Negative spaces)
+    stroke(30, 20, 40); // Deep background color
+    strokeWeight(45);
+    line(mouseX, mouseY, pmouseX, pmouseY);
+    
+  } else if (toolChoice == '4') { // Tool 4: Sharp Indigo Resist Outline (Main borders &amp; leaves)
+    stroke(30, 20, 40);
+    strokeWeight(4);
+    line(mouseX, mouseY, pmouseX, pmouseY);
+    
+  } else if (toolChoice == '5') { // Tool 5: Radiant Gold Line (Flora detailing)
+    stroke(220, 160, 60); // Traditional batik gold
+    strokeWeight(2.5);
+    line(mouseX, mouseY, pmouseX, pmouseY);
+    
+  } else if (toolChoice == '6') { // Tool 6: Fine Crimson Red Shading Line
+    stroke(180, 15, 50); // Rich red dye line
+    strokeWeight(1.5);
+    line(mouseX, mouseY, pmouseX, pmouseY);
+    
+  } else if (toolChoice == '7') { // Tool 7: Red &amp; Gold flower Stamp (Click to place flowers)
+    noStroke();
+    fill(180, 15, 50); // Crimson petals
+    for(let i = 0; i &lt; 5; i++) {
+      push(); translate(mouseX, mouseY); rotate(TWO_PI / 5 * i);
+      ellipse(10, 0, 14, 9); pop();
+    }
+    fill(220, 160, 60); // Gold core
+    ellipse(mouseX, mouseY, 6, 6);
+    
+  } else if (toolChoice == '8') { // Tool 8: Golden Wax Border Stamps (Diamonds)
+    rectMode(CENTER);
+    fill(220, 160, 60);
+    stroke(250, 245, 235); // Fine white accent outline
+    strokeWeight(1);
+    push();
+    translate(mouseX, mouseY);
+    rotate(QUARTER_PI); // Rotates square into an ornamental diamond
+    rect(0, 0, 12, 12);
+    pop();
+    
+  } else if (toolChoice == '9') { // Tool 9: Tiny Wax-Droplet Cluster Background
+    fill(240, 90, 140); // Pink micro dots
+    noStroke();
+    for (let i = 0; i &lt; 4; i++) {
+      ellipse(mouseX + random(-12, 12), mouseY + random(-12, 12), 3, 3);
+    }
+    
+  } else if (toolChoice == '0') { // Tool 0: Crackle Wax Resist Finish (Draw over art for old-world cracks)
+    stroke(250, 245, 235, 140); // Semi-transparent cloth fracture lines
+    strokeWeight(random(0.5, 2));
+    line(mouseX, mouseY, mouseX + random(-30, 30), mouseY + random(-30, 30));
+    
+  } else if (toolChoice == 'e' || toolChoice == 'E') { // Tool E: Background Color Eraser
+    stroke(screenbg); // Seamlessly matches your background screen canvas setting
+    strokeWeight(40); // Generous weight to clean mistakes easily
+    line(mouseX, mouseY, pmouseX, pmouseY);
 
-  } else if (toolChoice == 'g' || toolChoice == 'G') { // Tool G: Centered Hello Kitty Stamp
-    imageMode(CENTER);                                  
-    image(img, mouseX, mouseY, 40, 50); // Proportional scale adjustments applied                
-    imageMode(CORNER);                                  
+  } else if (toolChoice == 'g' || toolChoice == 'G') { // Tool G: Hello Kitty stamp
+    image(img, mouseX - 25, mouseY - 25, 50, 50);
 
-  } else if (toolChoice == 'l' || toolChoice == 'L') { // Tool L: Centered Lumpia Stamp
-    imageMode(CENTER);
-    image(img2, mouseX, mouseY, 50, 50); // Uniform aspect footprint
-    imageMode(CORNER);
-  }
-}
- 
-function testbox(r, g, b) {
-  x = mouseX;
-  y = mouseY;
-  fill(r, g, b);
-  rect(x-50, y-50, 100, 100);
+  } else if (toolChoice == 'l' || toolChoice == 'L') { // Tool L: Lumpia Bulbasaur stamp
+    image(img2, mouseX - 25, mouseY - 25, 50, 50);
+  }
 }
 
 function clear_print() {
-  if (key == 'x' || key == 'X') {
-    background(screenbg); // set the screen back to the background color
-  } else if (key == 'p' || key == 'P') {
-     saveme();  // call saveme which saves an image of the screen
-  }
+  if (key == 'x' || key == 'X') {
+    background(screenbg);
+  } else if (key == 'p' || key == 'P') {
+    saveme();
+  }
 }
 
-function saveme(){
-  filename=initials+day() + hour() + minute() +second();
-  if (second()!=lastscreenshot) { 
-    saveCanvas(filename, 'jpg');
-    key="";
-  }
-  lastscreenshot=second(); 
+function saveme() {
+  filename = initials + day() + hour() + minute() + second();
+  if (second() != lastscreenshot) {
+    saveCanvas(filename, 'jpg');
+    key = "";
+  }
+  lastscreenshot = second();
 }
+        </pre>
+    </div>
+
+</body>
+</html>
